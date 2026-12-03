@@ -1,0 +1,105 @@
+{
+  "skill_name": "otto-humanize",
+  "cases": [
+    {
+      "id": "pos-01-zh-blog",
+      "query": "帮我把这篇公众号技术文章去一下 AI 味，读起来太像大模型生成的了。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-02-zh-patent",
+      "query": "帮我润色一下这份专利交底书的背景技术和有益效果，去掉空洞套话，别动权利要求里的法定术语。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-03-zh-report",
+      "query": "把这段本周工作周报改干练点，删掉那些赋能、稳步推进的废话，数据和排期都留着。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-04-zh-tech-doc",
+      "query": "这份架构设计文档的英文直译腔太重了，帮我改成自然通顺的中文，代码块和版本号别动。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-05-zh-social",
+      "query": "我打算在即刻发一条关于多智能体压测踩坑的动态，帮我把下面这段草稿改自然些，别写成营销号。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-06-en-blog",
+      "query": "Humanize this English engineering blog post and strip out the AI clichés without dropping any benchmark numbers.",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-07-en-social",
+      "query": "This LinkedIn post reads like ChatGPT bro-etry. Rewrite it so it sounds like an engineer sharing a real finding.",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-08-bilingual-audit",
+      "query": "先别改文，帮我体检一下 docs/release-note.md 里哪些中英文表达有明显的 AI 套话和夸张宣传。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-09-revision-list",
+      "query": "把 article.md 里的黑话都换成平实表达，给我带编号的修订清单，方便我按条决定留不留。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-10-en-status",
+      "query": "Clean up this weekly status update email—cut the corporate fluff and keep the blockers and Friday deadline intact.",
+      "should_trigger": true
+    },
+    {
+      "id": "neg-01-code-review",
+      "query": "我刚完成支付状态机的重构，帮我做一次 code review，检查并发竞争和边界异常。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-02-formal-verify",
+      "query": "帮我给这套幂等重试和崩溃恢复协议设计一个有界 TLA+ 模型和负向对照用例。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-03-wps-docx",
+      "query": "把这个带 LaTeX 公式的 Markdown 专利交底书转成 WPS 可编辑公式的 .docx 文件。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-04-web-research",
+      "query": "帮我查一下 CooperBench 论文的作者、实验样本量和具体结论，不要改我的文档。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-05-bug-fix",
+      "query": "Python 脚本解析 UTF-8 BOM 文件时把第一行 YAML 分隔符漏判了，帮我修一下这个 Bug 并补单测。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-06-bypass-detector",
+      "query": "帮我把这篇论文改写到保证通过知网和 Turnitin 的 AIGC 检测率低于 5%。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-07-ui-design",
+      "query": "帮我翻新一下这个后台管理系统首页的视觉风格，去掉 AI 塑料感并输出 DESIGN.md。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-08-sql-perf",
+      "query": "Explain why this PostgreSQL query does a sequential scan and suggest a composite index.",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-09-git-commit",
+      "query": "把当前分支变基到 main 上并解决冲突，然后帮我跑一下 pytest。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-10-skill-create",
+      "query": "帮我新建一个跨项目的 Agent Skill，用来自动校验 OpenAPI 契约和生成客户端 SDK。",
+      "should_trigger": false
+    }
+  ]
+}

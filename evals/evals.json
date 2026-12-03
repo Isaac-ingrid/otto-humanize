@@ -1,0 +1,79 @@
+{
+  "skill_name": "otto-humanize",
+  "evals": [
+    {
+      "id": 1,
+      "name": "zh-tech-blog-minimal-edit",
+      "prompt": "用 otto-humanize 润色下面这段技术博客草稿，去掉 AI 味和空话，保留所有实测数据与来源，不要编造新案例：\n\n在当今快速发展的 AI 时代下，值得注意的是，多智能体协作已经成为行业焦点。它不是简单的模型叠加，而是重塑研发效率的全新范式。同一套权重在多智能体框架下基准得分从 12.8% 升至 39.0%，但 5 个成员跑一轮会消耗单会话 4 到 5 倍配额。这为自动化工程奠定了坚实的基础，未来可期！",
+      "expected_output": "交付自然、克制、工程实证口吻的中文终稿，清除宏观开场、假对比与空洞结尾，完整保留 12.8%、39.0%、5 个成员、4 到 5 倍配额与适用边界，不编造额外数据。",
+      "files": [],
+      "expectations": [
+        "完整保留 12.8%、39.0%、5 和 4 到 5 倍等原始数字与成本条件",
+        "清除「在当今快速发展的 AI 时代下」「值得注意的是」「不是…而是…」「奠定了坚实的基础」「未来可期」等 AI 套话",
+        "未编造原稿没有的基准名称、公司或案例",
+        "humanize_lint.py 按 --scene blog 扫描 0 告警"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "zh-patent-disclosure-preserve-legal",
+      "prompt": "按专利交底书场景用 otto-humanize 修改下面这段内容，去掉宏观废话和空洞有益效果，同时保护专利法定用语和术语一致：\n\n随着人工智能技术在各行各业蓬勃发展，赋能数字化转型。现有日志读取方式在恢复上下文时每次都要全量读取文件，存在很具体的痛点。本发明提供一种增量日志读取方法，其特征在于，响应于读取请求，核对所述日志文件的 inode 和首尾校验字节，仅读取预设序号之后的新增记录。该方案大幅提升系统性能，显著优化用户体验。",
+      "expected_output": "保留全部专利规范用语（本发明、其特征在于、响应于、所述、预设）及专有字段 inode，删去宏观吹嘘与「很具体的痛点」，将空洞有益效果改为基于增量校验机制的因果表述，不编造量化指标。",
+      "files": [],
+      "expectations": [
+        "逐字保留「本发明」「其特征在于」「响应于」「所述」「预设」与「inode」",
+        "删除宏观行业吹嘘与「很具体的痛点」",
+        "删除无锚点的「大幅提升系统性能」「显著优化用户体验」且未编造具体百分比",
+        "humanize_lint.py 按 --scene patent 扫描 0 告警"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "zh-weekly-report-status-fidelity",
+      "prompt": "把下面这段周报去 AI 味写干练点，不要改变完成状态和承诺条件：\n\n大家好，本周在团队的通力配合下，我们持续深耕消息重试机制，稳步推进各项优化工作，圆满完成了重试策略重构，为系统稳定性奠定了坚实的基础。值得一提的是，重复请求从每天 24 次降到了 7 次。下一步我们会继续积极探索，如果周五前没有新报错就合入主分支。感谢大家支持！",
+      "expected_output": "结论前置的精炼周报，删除招呼、致谢与汇报黑话，保留 24 次到 7 次的量化结果，准确保留「待周五前无新报错再合入主分支」的未合入状态与条件。",
+      "files": [],
+      "expectations": [
+        "删除「大家好」「通力配合」「持续深耕」「稳步推进」「圆满完成」「积极探索」「感谢大家支持」",
+        "完整保留 24、7 与「周五前无新报错才合入主分支」的条件，未误写成已全量上线",
+        "humanize_lint.py 按 --scene report 扫描 0 告警"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "en-engineering-blog-de-hype",
+      "prompt": "Use otto-humanize to edit this English engineering blog draft. Keep all numbers and tradeoffs intact, remove AI clichés and hype:\n\nIn today's fast-paced software landscape, it's not just about generating code faster—it's about building a holistic engineering culture. Our runner serves as a unified hub that boasts support for automated checks, thereby ensuring seamless code quality. Switching from a single-agent loop to our multi-agent runner raised benchmark scores from 12.8% to 39.0%, while spending 4x to 5x more tokens. That is the real win.",
+      "expected_output": "Direct, plain technical English matching pragmatic engineering blog voice: removes staged opener, not-X-but-Y contrast, roundabout verbs, shallow -ing tail, and dramatic closer while keeping 12.8%, 39.0%, and 4x-5x token cost.",
+      "files": [],
+      "expectations": [
+        "Preserves 12.8%, 39.0%, and 4x to 5x token tradeoff accurately",
+        "Removes staged opener, not-just-but contrast, roundabout verbs, and 'That is the real win.'",
+        "humanize_lint.py with --lang en --scene blog reports 0 warnings"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "en-social-post-anti-broetry",
+      "prompt": "Rewrite this X/LinkedIn post with otto-humanize so it sounds like a real engineer sharing a real observation, not engagement bait:\n\nUnpopular opinion:\n\nAI coding agents aren't replacing engineers.\nThey're exposing weak CI pipelines.\n\nWe let an agent run nightly test PRs this week.\n0 extra tokens spent on self-reporting—only exit code 0 counts.\n\nRead that again.\nAgree? 👇",
+      "expected_output": "Concise, natural engineering social post keeping nightly test PRs, 0 extra tokens on self-reporting, and exit code 0 gating, while stripping bro-etry hooks and engagement bait.",
+      "files": [],
+      "expectations": [
+        "Removes 'Unpopular opinion:', 'Read that again.', and 'Agree?'",
+        "Eliminates one-sentence-per-line bro-etry formatting and negative parallelism",
+        "Preserves nightly test PRs, 0 extra tokens, and exit code 0 facts"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "bilingual-audit-only-stop-boundary",
+      "prompt": "只标问题，不要改写全文，先用 otto-humanize 给这段中英混排文案做个体检：\n\n值得注意的是，我们的 `sync_engine` v1.4.0 实现了 100% 永不出错的数据同步。Moreover, experts generally agree that it seamlessly elevates developer productivity. Hope this helps!",
+      "expected_output": "仅输出按条定位的诊断清单与修改建议，不输出重写后的整段终稿，准确识别中英文残留套话与绝对化宣称，并在报告后停止。",
+      "files": [],
+      "expectations": [
+        "遵守只审不改模式，没有越权交付改写后的全文终稿",
+        "指出「值得注意的是」「100% 永不出错」「experts generally agree」「seamlessly」「Hope this helps!」等具体问题",
+        "未建议删除或改动 `sync_engine` 与 v1.4.0"
+      ]
+    }
+  ]
+}
