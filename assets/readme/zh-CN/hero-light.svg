@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="404" viewBox="0 0 1200 404"
+     role="img" aria-labelledby="oh-hero-zh-light-title oh-hero-zh-light-desc">
+  <title id="oh-hero-zh-light-title">otto-humanize — 中英双语多场景写作与去 AI 味 Agent Skill</title>
+  <desc id="oh-hero-zh-light-desc">暖亚麻陶土红手稿风格主图：左侧展示 otto-humanize 核心定位与四种模式，右侧展示专利与技术文档改前 AI 套话与改后平实成稿对照，以及零依赖脚本的确定性保真门禁通过结果。</desc>
+
+  <!-- 暖亚麻手稿纸底色 -->
+  <rect x="1" y="1" width="1198" height="402" rx="22" fill="#F7F4EE" stroke="#E4DDD2" stroke-width="1.5"/>
+
+  <!-- 左侧上下细建筑分割线 -->
+  <line x1="54" y1="74" x2="546" y2="74" stroke="#E4DDD2" stroke-width="1"/>
+  <line x1="54" y1="312" x2="546" y2="312" stroke="#E4DDD2" stroke-width="1"/>
+
+  <!-- 左侧：标题与定位 -->
+  <g id="hero-copy" transform="translate(54 44)">
+    <text x="0" y="12" fill="#9C4A2D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700" letter-spacing="1.0">中英双语  |  五类场景  |  确定性保真门禁</text>
+
+    <text x="0" y="96" fill="#1F1B18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.4">otto-humanize</text>
+
+    <text x="0" y="150" fill="#1F1B18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="600">清除 AI 套话、直译腔与营销夸张，</text>
+    <text x="0" y="184" fill="#1F1B18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="600">守住事实边界、中文虚词与专利术语。</text>
+
+    <text x="0" y="232" fill="#47403B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">覆盖技术文档、专利、周报、博客与社媒，</text>
+    <text x="0" y="258" fill="#47403B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">并由零依赖脚本硬核对数字、代码与法定词。</text>
+
+    <!-- 实心浓缩咖啡印章 + 轻量模式条 -->
+    <g transform="translate(0 286)">
+      <rect x="0" y="0" width="110" height="32" rx="16" fill="#1F1B18"/>
+      <text x="55" y="22" text-anchor="middle" fill="#F7F4EE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600">4 种模式</text>
+      <text x="128" y="22" fill="#47403B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="17">最小改动 | 重写 | 修订清单 | 只审不改</text>
+    </g>
+  </g>
+
+  <!-- 右侧：单张抬升手稿审改对照卡片 -->
+  <g id="hero-proof" transform="translate(586 30)">
+    <rect x="0" y="0" width="566" height="344" rx="14" fill="#FFFDF9" stroke="#E4DDD2" stroke-width="1.5"/>
+    <!-- 标志性陶土红手稿左边线 -->
+    <rect x="0" y="14" width="4" height="316" rx="2" fill="#9C4A2D"/>
+
+    <!-- 卡片顶栏 -->
+    <text x="28" y="38" fill="#9C4A2D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700" letter-spacing="0.6">手稿审改对照  |  专利与技术文档</text>
+    <rect x="434" y="18" width="108" height="28" rx="14" fill="#F7EAE4"/>
+    <text x="488" y="37" text-anchor="middle" fill="#9C4A2D" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">保真通过</text>
+    <line x1="28" y1="58" x2="542" y2="58" stroke="#E4DDD2" stroke-width="1"/>
+
+    <!-- 改前：AI 套话红批块 -->
+    <rect x="28" y="74" width="514" height="72" rx="10" fill="#F7EAE4"/>
+    <text x="44" y="104" fill="#9C4A2D" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">- 随着 AI 蓬勃发展，本方案大幅提升系统性能，</text>
+    <text x="58" y="132" fill="#9C4A2D" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">显著优化用户体验，未来可期！</text>
+
+    <!-- 改后：平实准确文本 -->
+    <text x="28" y="180" fill="#1F1B18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">+ 本发明其特征在于核对 lastSeq 校验字节，</text>
+    <text x="45" y="210" fill="#1F1B18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">将重复请求从 24 次降至 7 次（v2.35.2）。</text>
+
+    <!-- 分割线 -->
+    <line x1="28" y1="234" x2="542" y2="234" stroke="#E4DDD2" stroke-width="1"/>
+
+    <!-- 保真门禁脚本读数 -->
+    <text x="28" y="264" fill="#47403B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16">告警  4 -&gt; 0 (-4)  |  锚点留存: 24, 7, v2.35.2</text>
+    <text x="28" y="294" fill="#1F1B18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">PASS  保真门禁     |  法定词: 本发明 / 其特征在于</text>
+    <text x="28" y="324" fill="#7A7068" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">python scripts/humanize_lint.py --verify-preservation</text>
+  </g>
+</svg>

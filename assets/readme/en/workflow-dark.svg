@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="396" viewBox="0 0 1200 396"
+     role="img" aria-labelledby="oh-pipe-en-dark-title oh-pipe-en-dark-desc">
+  <title id="oh-pipe-en-dark-title">otto-humanize Three-Stage Edit and Preservation Pipeline</title>
+  <desc id="oh-pipe-en-dark-desc">Three calm stages: Stage 1 detects language, loads one scene playbook, and freezes protected spans; Stage 2 edits minimally with personal voice overriding generic rules; Stage 3 runs the deterministic preservation gate to catch dropped numbers, versions, URLs, inline code, and patent legal terms.</desc>
+
+  <!-- Warm linen archival canvas -->
+  <rect x="1" y="1" width="1198" height="394" rx="22" fill="#161311" stroke="#332B26" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="48" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.4">EDIT &amp; PRESERVATION PIPELINE</text>
+  <text x="1152" y="48" text-anchor="end" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">ROUTE  |  VOICE-FIRST EDIT  |  VERIFY ANCHORS</text>
+  <line x1="48" y1="68" x2="1152" y2="68" stroke="#332B26" stroke-width="1"/>
+
+  <!-- Stage 01: Quiet architectural column -->
+  <g id="stage-route" transform="translate(48 92)">
+    <text x="0" y="28" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">01  SCOPE &amp; ROUTE</text>
+    <text x="0" y="66" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">Scene &amp; Mode Lock</text>
+
+    <text x="0" y="110" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Detect CN, EN, or bilingual</text>
+    <text x="0" y="144" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Load 1 of 3 scene playbooks</text>
+    <text x="0" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Freeze code, math, &amp; quotes</text>
+
+    <rect x="0" y="198" width="228" height="30" rx="15" fill="#29221E"/>
+    <text x="114" y="218" text-anchor="middle" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">references/scenes/</text>
+  </g>
+
+  <!-- Quiet vertical divider 1 -->
+  <line x1="398" y1="98" x2="398" y2="176" stroke="#332B26" stroke-width="1"/>
+  <line x1="398" y1="218" x2="398" y2="308" stroke="#332B26" stroke-width="1"/>
+  <text x="398" y="204" text-anchor="middle" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">→</text>
+
+  <!-- Stage 02: Quiet architectural column -->
+  <g id="stage-edit" transform="translate(428 92)">
+    <text x="0" y="28" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">02  EDIT BY PRIORITY</text>
+    <text x="0" y="66" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">Voice Over Rules</text>
+
+    <text x="0" y="110" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Honor personal voice profile</text>
+    <text x="0" y="144" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Keep natural ZH particles</text>
+    <text x="0" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Leave slack; never invent</text>
+
+    <rect x="0" y="198" width="214" height="30" rx="15" fill="#29221E"/>
+    <text x="107" y="218" text-anchor="middle" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">voice-profile.md</text>
+  </g>
+
+  <!-- Arrow into single Focal Stage 03 -->
+  <text x="762" y="206" text-anchor="middle" fill="#F6F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">→</text>
+
+  <!-- Stage 03: Single Elevated Focal Proof Gate -->
+  <g id="stage-gate" transform="translate(790 86)">
+    <rect x="0" y="0" width="362" height="238" rx="14" fill="#201B18" stroke="#332B26" stroke-width="1.5"/>
+    <rect x="0" y="14" width="4" height="210" rx="2" fill="#E28E6B"/>
+
+    <text x="28" y="34" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">03  VERIFY &amp; GATE</text>
+    <text x="28" y="72" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">Preservation Gate</text>
+
+    <text x="28" y="114" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Diff numbers, versions, URLs</text>
+    <text x="28" y="146" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Guard patent legal phrases</text>
+    <text x="28" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• Lock terms via --term</text>
+
+    <rect x="28" y="194" width="236" height="30" rx="15" fill="#F6F1EA"/>
+    <text x="146" y="214" text-anchor="middle" fill="#161311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">humanize_lint.py</text>
+  </g>
+
+  <!-- Footnote -->
+  <line x1="48" y1="346" x2="1152" y2="346" stroke="#332B26" stroke-width="1"/>
+  <text x="48" y="374" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">Conflict priority: Facts &amp; protected spans &gt; Scene register &gt; Personal voice &gt; Generic de-AI rules.</text>
+</svg>

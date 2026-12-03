@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="396" viewBox="0 0 1200 396"
+     role="img" aria-labelledby="oh-pipe-zh-dark-title oh-pipe-zh-dark-desc">
+  <title id="oh-pipe-zh-dark-title">otto-humanize 三阶段审改与保真门禁流程</title>
+  <desc id="oh-pipe-zh-dark-desc">三段式克制架构图：阶段一按语言与场景路由并锁定受保护区，阶段二在个人声线优先与反过度改写护栏下最小化改稿，阶段三通过零依赖脚本执行数字、版本、URL、行内代码与专利法定词保真门禁。</desc>
+
+  <!-- 暖亚麻手稿纸底色 -->
+  <rect x="1" y="1" width="1198" height="394" rx="22" fill="#161311" stroke="#332B26" stroke-width="1.5"/>
+
+  <!-- 顶栏 -->
+  <text x="48" y="48" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700" letter-spacing="1.2">审改与保真门禁流程</text>
+  <text x="1152" y="48" text-anchor="end" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16">按需路由  |  声线优先改写  |  确定性保真核验</text>
+  <line x1="48" y1="68" x2="1152" y2="68" stroke="#332B26" stroke-width="1"/>
+
+  <!-- 阶段 01：静谧建筑列 -->
+  <g id="stage-route" transform="translate(48 92)">
+    <text x="0" y="28" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">01  划定边界与路由</text>
+    <text x="0" y="66" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">场景与模式锁定</text>
+
+    <text x="0" y="110" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 判别中文、英文或双语任务</text>
+    <text x="0" y="144" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 按需加载 1 份场景专册</text>
+    <text x="0" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 锁定代码、公式与直接引语</text>
+
+    <rect x="0" y="198" width="228" height="30" rx="15" fill="#29221E"/>
+    <text x="114" y="218" text-anchor="middle" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">references/scenes/</text>
+  </g>
+
+  <!-- 细分割线 1 -->
+  <line x1="398" y1="98" x2="398" y2="176" stroke="#332B26" stroke-width="1"/>
+  <line x1="398" y1="218" x2="398" y2="308" stroke="#332B26" stroke-width="1"/>
+  <text x="398" y="204" text-anchor="middle" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">→</text>
+
+  <!-- 阶段 02：静谧建筑列 -->
+  <g id="stage-edit" transform="translate(428 92)">
+    <text x="0" y="28" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">02  按优先级微调</text>
+    <text x="0" y="66" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">声线高于通用规则</text>
+
+    <text x="0" y="110" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 个人声线与白名单优先</text>
+    <text x="0" y="144" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 保留「的 / 了 / 在 / 就」虚词</text>
+    <text x="0" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 允许留白，绝不编造数据</text>
+
+    <rect x="0" y="198" width="214" height="30" rx="15" fill="#29221E"/>
+    <text x="107" y="218" text-anchor="middle" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">voice-profile.md</text>
+  </g>
+
+  <!-- 箭头指向唯一焦点阶段 03 -->
+  <text x="762" y="206" text-anchor="middle" fill="#F6F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700">→</text>
+
+  <!-- 阶段 03：唯一抬升焦点卡片 -->
+  <g id="stage-gate" transform="translate(790 86)">
+    <rect x="0" y="0" width="362" height="238" rx="14" fill="#201B18" stroke="#332B26" stroke-width="1.5"/>
+    <rect x="0" y="14" width="4" height="210" rx="2" fill="#E28E6B"/>
+
+    <text x="28" y="34" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">03  确定性保真门禁</text>
+    <text x="28" y="72" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700">防漏改硬核验</text>
+
+    <text x="28" y="114" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 比对数字、版本号与 URL</text>
+    <text x="28" y="146" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• 保护专利法定词与行内代码</text>
+    <text x="28" y="178" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">• --term 锁定核心模块术语</text>
+
+    <rect x="28" y="194" width="236" height="30" rx="15" fill="#F6F1EA"/>
+    <text x="146" y="214" text-anchor="middle" fill="#161311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">humanize_lint.py</text>
+  </g>
+
+  <!-- 页脚仲裁顺序 -->
+  <line x1="48" y1="346" x2="1152" y2="346" stroke="#332B26" stroke-width="1"/>
+  <text x="48" y="374" fill="#D1C7BE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">冲突仲裁顺序：事实与受保护区守恒 &gt; 场景语域 &gt; 个人声线档案 &gt; 通用去 AI 味规则。</text>
+</svg>
