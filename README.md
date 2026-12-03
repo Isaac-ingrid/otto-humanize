@@ -10,32 +10,64 @@
   </picture>
 </p>
 
-**`otto-humanize` is a bilingual (Chinese & English) writing and de-AI-ification skill for AI coding agents.** It removes AI clichés, translationese, hype, and filler across technical docs, patent disclosures, weekly reports, blogs, and social posts—paired with a zero-dependency Python checker that verifies protected blocks verbatim and tracks anchor counts before local files are written back.
+**`otto-humanize` is a Chinese/English writing and editing skill for AI coding agents.** It strips AI clichés, translationese, hype, and filler from technical docs, patent disclosures, weekly reports, blogs, and social posts. A zero-dependency Python checker verifies protected blocks verbatim and checks anchor counts before edits hit disk.
 
 <p align="center">
+  <a href="#quick-start">Quick Start</a> |
   <a href="#why-it-exists">Why It Exists</a> |
   <a href="#workflow">Workflow</a> |
-  <a href="#quick-start">Quick Start</a> |
   <a href="#examples">Examples</a> |
   <a href="#boundaries-privacy--compatibility">Boundaries &amp; Privacy</a> |
   <a href="#repository-layout">Layout</a>
 </p>
 
+## Quick Start
+
+Install via the Skills CLI or clone into any Agent Skills-compatible client (Antigravity, Claude Code, Codex, Cursor):
+
+```bash
+npx skills add Isaac-ingrid/otto-humanize
+# or clone manually into your client's skills directory:
+git clone https://github.com/Isaac-ingrid/otto-humanize.git
+```
+
+Run the local self-test and regression suite:
+
+```bash
+python scripts/humanize_lint.py --self-test
+python -m unittest discover -s tests -v
+```
+
+*Done when:* `--self-test` prints `PASS` and all unit tests pass.
+
+### First Prompts to Try
+
+```text
+Use otto-humanize to line-edit this English engineering blog draft. Strip hype and AI clichés without adding details not in the source.
+```
+
+```text
+用 otto-humanize 按专利交底书场景清理背景技术和有益效果中的空话，权利要求默认只读不要改动，写回前先跑保真检查。
+```
+
+> [!TIP]
+> [`references/voice-profile.md`](./references/voice-profile.md) stores an **optional preset** along with your personal whitelist and blacklist. Whenever you share a writing sample, or your draft already carries a clear voice, your own voice overrides both the preset and generic rules.
+
 ## Why It Exists
 
-Asking an AI agent to "make this sound human" routinely breaks technical prose in three ways: it strips natural Chinese function words (`的`, `了`, `在`, `就`) into stiff telegraphese, alters protected patent or technical terminology, or silently mutates code blocks, formulas, numbers, and completion states while trimming filler.
+Asking an AI agent to "make this sound human" breaks technical writing in three common ways: it strips natural Chinese function words (`的`, `了`, `在`, `就`) into stiff telegraphese, alters protected patent or technical terminology, or silently mutates code blocks, formulas, numbers, and completion states while trimming filler.
 
 `otto-humanize` separates judgment from deterministic checks:
 
-- **Three independent gates before editing:** Decides **write permission** (`Audit Only` and `Revision List` are read-only by default), **edit depth** (in-place by default including de-hype; structural reordering requires explicit approval), and **delivery format** separately—verifying candidate drafts before writing back to disk.
-- **Per-deliverable bilingual & scene routing:** Dedicated Chinese (`references/rules-zh.md`) and English (`references/rules-en.md`) rulesets and scene playbooks load per deliverable rather than forcing one ruleset across a multi-document turn.
-- **Patent & scope safety:** Patent claims and user-locked scope-sensitive sections default to **read-only**. A shared mechanical wordlist (`本发明`, `本申请`, `其特征在于`, `所述`, `仅由`, `由…组成`, `comprising`, `consisting of`, `consisting essentially of`, `wherein`, `configured to`, `plurality of`, `at least one`) detects count drift while keeping claim-scope and broader-feature review explicit at the semantic layer.
-- **Voice over generic templates:** Priority follows `User request / supplied sample > Original draft's natural voice > Optional preset (references/voice-profile.md)`.
-- **Deterministic preservation checker:** `scripts/humanize_lint.py` (Python 3.10+ stdlib only) compares YAML frontmatter, fenced code blocks (including nested fences), display/inline LaTeX math, and multi-backtick inline code verbatim, and diffs multiset counts (`dropped` and `added`) of URLs, versions/IDs, numbers, mechanical patent legal terms, and locked visible-prose terms (HTML comments stripped).
+- **Three independent gates before editing:** The skill decides **write permission**, **edit depth**, and **delivery format** separately. `Audit Only` and `Revision List` stay read-only by default, de-hype stays in-place unless you allow structural reordering, and candidate drafts pass preservation checks before writing back to disk.
+- **Per-deliverable bilingual & scene routing:** Dedicated Chinese (`references/rules-zh.md`) and English (`references/rules-en.md`) rulesets and scene playbooks load per deliverable, so a turn that audits a patent and edits a social post keeps each ruleset isolated.
+- **Patent & scope safety:** Claims and user-locked scope sections default to **read-only**. A shared wordlist (`本发明`, `本申请`, `其特征在于`, `所述`, `仅由`, `由…组成`, `comprising`, `consisting of`, `consisting essentially of`, `wherein`, `configured to`, `plurality of`, `at least one`) flags count drift mechanically, while claim scope and broader generic features stay a manual semantic review.
+- **Voice over generic templates:** Voice priority follows `User request / supplied sample > Original draft's natural voice > Optional preset (references/voice-profile.md)`.
+- **Deterministic preservation checker:** `scripts/humanize_lint.py` uses only the Python 3.10+ standard library. It compares YAML frontmatter, fenced code blocks (including nested fences), display/inline LaTeX math, and multi-backtick inline code verbatim, then diffs `dropped` and `added` counts for URLs, versions/IDs, numbers, patent terms, and locked terms in visible prose (stripping HTML comments first).
 
 ### Real Preservation Gate Output
 
-Generated directly from the canonical patent smoke fixture in `tests/test_humanize_lint.py`:
+Generated directly from the patent smoke fixture in `tests/test_humanize_lint.py`:
 
 ```text
 # Clean edit verified against original draft (exit code 0)
@@ -85,40 +117,8 @@ ALERT preservation check detected drift:
 | Playbook | Target documents | Core emphasis |
 | --- | --- | --- |
 | `references/scenes/tech-patent-report.md` | Architecture docs, RFCs, READMEs, **patent disclosures**, weekly status reports | Accuracy first; claims read-only by default; guard closed/open patent transitions, generic features, completion states, and units |
-| `references/scenes/blog-wechat.md` | Engineering blogs & WeChat Official Accounts | Preserve author perspective and motivation; strip macro filler and cliché closings without fabricating baselines or caveats |
-| `references/scenes/social-post.md` | X (Twitter), LinkedIn, Jike, Xiaohongshu tech posts, Moments | Cut engagement bait and viral slang while keeping blunt personal voice and concise rhythm |
-
-## Quick Start
-
-Install via the Skills CLI or clone into any Agent Skills-compatible client (Antigravity, Claude Code, Codex, Cursor):
-
-```bash
-npx skills add Isaac-ingrid/otto-humanize
-# or clone manually into your client's skills directory:
-git clone https://github.com/Isaac-ingrid/otto-humanize.git
-```
-
-Verify the local checker and regression suite work on your machine:
-
-```bash
-python scripts/humanize_lint.py --self-test
-python -m unittest discover -s tests -v
-```
-
-*Done when:* `--self-test` prints `PASS` and all unit tests pass.
-
-### First Prompts to Try
-
-```text
-Use otto-humanize to line-edit this English engineering blog draft. Strip hype and AI clichés without adding details not in the source.
-```
-
-```text
-用 otto-humanize 按专利交底书场景清理背景技术和有益效果中的空话，权利要求默认只读不要改动，写回前先跑保真检查。
-```
-
-> [!TIP]
-> [`references/voice-profile.md`](./references/voice-profile.md) is an **optional preset** plus your personal whitelist/blacklist. When you supply a sample—or your draft already has a clear voice—your voice always overrides both the optional preset and generic de-AI rules.
+| `references/scenes/blog-wechat.md` | Engineering blogs & WeChat Official Accounts | Keep the author's perspective and motivation; strip macro filler and cliché closings without inventing baselines or caveats |
+| `references/scenes/social-post.md` | X (Twitter), LinkedIn, Jike, Xiaohongshu tech posts, Moments | Cut engagement bait and viral slang while keeping a direct personal voice and tight rhythm |
 
 ## Examples
 
@@ -136,33 +136,33 @@ Use otto-humanize to line-edit this English engineering blog draft. Strip hype a
 | Flag | Purpose |
 | --- | --- |
 | `--lang auto\|zh\|en\|both` | Language ruleset (`auto` detects Chinese, English, or short mixed bilingual drafts) |
-| `--scene general\|tech\|patent\|report\|blog\|social` | Scene label (`patent`, `report`, `social` add scene-specific lint rules, and `patent` enables mechanical legal-term count checks; `tech` and `blog` currently share the core bilingual ruleset) |
-| `--verify-preservation BEFORE_FILE` | Verifies protected blocks verbatim (frontmatter, code fences, display/inline math) and diffs multiset counts (`dropped` / `added`) of URLs, inline code, versions/IDs, numbers, and mechanical patent legal terms against `BEFORE_FILE` (single target file only) |
+| `--scene general\|tech\|patent\|report\|blog\|social` | Scene label (`patent`, `report`, and `social` add scene-specific rules, and `patent` enables mechanical legal-term count checks; `tech` and `blog` currently share the core bilingual ruleset) |
+| `--verify-preservation BEFORE_FILE` | Compares protected blocks verbatim (frontmatter, code fences, display/inline math) and diffs `dropped` / `added` counts for URLs, inline code, versions/IDs, numbers, and mechanical patent terms against `BEFORE_FILE` (single target file only) |
 | `--strict-preservation` | Exits with code `2` when preservation or `--term`/`--terms` checks fail (errors out if neither check is enabled) |
-| `--terms FILE` / `--term TERM` | Verifies mandatory terminology in visible prose and inline code (HTML comments and code fences excluded; single target file only) |
-| `--whitelist FILE` | Suppresses matching phrases per match via `finditer` without masking other matches on the same line |
-| `--check-spacing` | Optional check for missing spaces between Chinese characters and ASCII letters/digits |
+| `--terms FILE` / `--term TERM` | Checks mandatory terms in visible prose and inline code (HTML comments and code fences excluded; single target file only) |
+| `--whitelist FILE` | Exempts whitelisted phrases per match via `finditer`, without hiding other matches on the same line |
+| `--check-spacing` | Optional check for missing spaces between Chinese characters and ASCII letters or digits |
 | `--json` | Emits structured JSON summaries, diffs, preservation details, and hits |
 
 ### Evaluation Suite
 
-- [`evals/evals.json`](./evals/evals.json) — Bilingual failure-mode evaluation cases covering fact conservation, read-only patent claims, status/unit fidelity, author-voice preservation, multi-deliverable routing, revision-list read-only gate, nested-clause translation, and prompt-injection resistance.
-- [`evals/trigger-eval.json`](./evals/trigger-eval.json) — Positive and near-miss negative trigger pairs (including same-object/different-action pairs such as README prose vs. source-code docstrings) for real host trigger testing.
-- [`evals/golden-cases.md`](./evals/golden-cases.md) — Human-readable fact-conserving before/after specimens.
+- [`evals/evals.json`](./evals/evals.json) — Failure-mode cases covering fact conservation, read-only patent claims, status and unit fidelity, author voice preservation, multi-deliverable routing, read-only revision lists, nested-clause translation, and prompt-injection resistance.
+- [`evals/trigger-eval.json`](./evals/trigger-eval.json) — Positive and near-miss negative trigger pairs (such as README prose vs. source-code docstrings) for real host trigger testing.
+- [`evals/golden-cases.md`](./evals/golden-cases.md) — Human-readable, fact-conserving before/after specimens.
 
 </details>
 
 ## Boundaries, Privacy & Compatibility
 
-- **Runtime & OS:** Zero third-party dependencies; `scripts/humanize_lint.py` uses Python 3.10+ standard library only. Verified on Windows; compatible with macOS and Linux.
-- **Privacy & execution locality:** The Python script runs 100% locally with zero API keys, telemetry, or network calls. Where the LLM inference itself runs depends on the host agent and model provider you configure.
-- **What the script verifies vs. what the Skill governs:**
-  - *Script-verified deterministically:* style hints skip YAML frontmatter (UTF-8 BOM safe), matched code fences (including nested fences), display/inline LaTeX math, multi-backtick inline code, and HTML comments/scripts; `--verify-preservation` compares those protected blocks verbatim and diffs anchor multisets (`dropped` / `added`).
-  - *Semantic checks governed by `SKILL.md` (not provable by regex):* units (`次/天` vs `次/小时`), value-to-entity attribution, negation/condition flips, completion status (`联调中` vs `已合入`), and patent claim scope (such as generic features vs. concrete embodiments).
+- **Runtime & OS:** Zero third-party dependencies. `scripts/humanize_lint.py` uses only the Python 3.10+ standard library; verified on Windows and compatible with macOS and Linux.
+- **Privacy & execution locality:** The Python script runs 100% locally with no API keys, telemetry, or network calls. Where the LLM runs depends on the host agent and model provider you configure.
+- **Script checks vs. Skill review:**
+  - *Verified deterministically by script:* style hints skip YAML frontmatter (UTF-8 BOM safe), matched code fences (including nested fences), display/inline LaTeX math, multi-backtick inline code, and HTML comments/scripts. `--verify-preservation` checks those protected blocks verbatim and diffs `dropped` / `added` anchor counts.
+  - *Reviewed semantically via `SKILL.md` (not provable by regex):* units (`次/天` vs `次/小时`), value-to-entity attribution, negation and condition flips, completion status (`联调中` vs `已合入`), and patent claim scope (generic features vs. concrete embodiments).
 - **Explicit non-goals:**
-  - Not for code review — use [`otto-code-review`](https://github.com/Isaac-ingrid/otto-code-review).
-  - Not for formal verification — use [`otto-formal-verify`](https://github.com/Isaac-ingrid/otto-formal-verify).
-  - Not for source-code docstrings/comments creation, `.docx` export, pure web research, or promising guaranteed bypass of third-party AI detectors.
+  - Code review: use [`otto-code-review`](https://github.com/Isaac-ingrid/otto-code-review).
+  - Formal verification: use [`otto-formal-verify`](https://github.com/Isaac-ingrid/otto-formal-verify).
+  - Source-code docstrings or comments, `.docx` export, pure web research, or claiming guaranteed bypass of third-party AI detectors.
 
 ## Repository Layout
 
