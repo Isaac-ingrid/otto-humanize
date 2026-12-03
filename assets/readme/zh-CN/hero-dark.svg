@@ -45,19 +45,19 @@
 
     <!-- 改前：AI 套话红批块 -->
     <rect x="28" y="74" width="514" height="72" rx="10" fill="#2E201A"/>
-    <text x="44" y="104" fill="#E28E6B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">- 随着 AI 蓬勃发展，本方案大幅提升系统性能，</text>
-    <text x="58" y="132" fill="#E28E6B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">显著优化用户体验，未来可期！</text>
+    <text x="44" y="104" fill="#E28E6B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">- 值得注意的是，本发明（v2.35.2）赋能校验</text>
+    <text x="58" y="132" fill="#E28E6B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">lastSeq，重复请求 24 降至 7 次，未来可期！</text>
 
     <!-- 改后：平实准确文本 -->
-    <text x="28" y="180" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">+ 本发明其特征在于核对 lastSeq 校验字节，</text>
-    <text x="45" y="210" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">将重复请求从 24 次降至 7 次（v2.35.2）。</text>
+    <text x="28" y="180" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">+ 本发明（v2.35.2）核对 lastSeq，将重复请求</text>
+    <text x="45" y="210" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">从 24 次降至 7 次。</text>
 
     <!-- 分割线 -->
     <line x1="28" y1="234" x2="542" y2="234" stroke="#332B26" stroke-width="1"/>
 
     <!-- 保真门禁脚本读数 -->
-    <text x="28" y="264" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16">告警  4 -&gt; 0 (-4)  |  锚点留存: 24, 7, v2.35.2</text>
-    <text x="28" y="294" fill="#F6F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">PASS  保真门禁     |  法定词: 本发明 / 其特征在于</text>
+    <text x="28" y="264" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16">告警  3 -&gt; 0 (-3)  |  锚点留存: 24, 7, v2.35.2</text>
+    <text x="28" y="294" fill="#F6F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace" font-size="16" font-weight="700">PASS  保真门禁     |  法定词与标识: 本发明 / lastSeq</text>
     <text x="28" y="324" fill="#9A8E84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">python scripts/humanize_lint.py --verify-preservation</text>
   </g>
 </svg>

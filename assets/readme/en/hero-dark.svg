@@ -45,18 +45,18 @@
 
     <!-- Before: AI fluff redline block -->
     <rect x="28" y="74" width="514" height="72" rx="10" fill="#2E201A"/>
-    <text x="44" y="104" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">- In today's fast-paced world, this method</text>
-    <text x="66" y="132" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">significantly improves overall performance.</text>
+    <text x="44" y="104" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">- v2.35.2 seamlessly cuts P99 from 24 to 7 ms</text>
+    <text x="66" y="132" fill="#E28E6B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">(comprising lastSeq). Let that sink in.</text>
 
     <!-- After: Grounded technical prose -->
-    <text x="28" y="180" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">+ Comprising a checksum check on lastSeq, the</text>
-    <text x="45" y="210" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">method cuts P99 from 24 ms to 7 ms (v2.35.2).</text>
+    <text x="28" y="180" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">+ In v2.35.2 (comprising lastSeq), P99 latency</text>
+    <text x="45" y="210" fill="#F6F1EA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="600">drops from 24 ms to 7 ms.</text>
 
     <!-- Divider -->
     <line x1="28" y1="234" x2="542" y2="234" stroke="#332B26" stroke-width="1"/>
 
     <!-- Deterministic Preservation Gate Readout -->
-    <text x="28" y="264" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">DIFF  hits: 4 -&gt; 0 (-4)  |  Anchors: 24, 7, v2.35.2</text>
+    <text x="28" y="264" fill="#D1C7BE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">DIFF  hits: 2 -&gt; 0 (-2)  |  Anchors: 24, 7, v2.35.2</text>
     <text x="28" y="294" fill="#F6F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">PASS  preservation gate  |  Legal: comprising</text>
     <text x="28" y="324" fill="#9A8E84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">python scripts/humanize_lint.py --verify-preservation</text>
   </g>

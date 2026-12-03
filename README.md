@@ -117,9 +117,9 @@ Use otto-humanize to edit this English engineering blog draft. Keep every benchm
 
 | Scene | Before (typical AI draft) | After (`otto-humanize`) |
 | --- | --- | --- |
-| **Patent (ZH)** | 随着人工智能在各行各业蓬勃发展……该方案大幅提升系统性能，显著优化用户体验。 | 保留 `本发明 / 其特征在于 / 所述 / 预设`，删去宏观吹嘘，将有益效果锚定为增量偏移校验避免全量 I/O 重读的直接机理。 |
-| **Engineering Blog (EN)** | In today's fast-paced landscape, it's not just a runner—it boasts seamless quality. That is the real win. <!-- polish-ignore --> | Switching to the multi-agent runner raised pass rate from 12.8% to 39.0%, at 4x to 5x the token quota of a single session. |
-| **Weekly Report (ZH)** | 本周在团队通力配合下，持续深耕重试机制并圆满完成优化，重复请求从 24 次降到 7 次，周五前无报错则合入。 | 消息重试策略重构（待合入）：重复请求从 24 次/天降至 7 次/天；若周五前无新增报错则合入主分支。 |
+| **Patent (ZH)** | 随着人工智能蓬勃发展，本申请存在很具体的痛点。本发明提供一种增量日志读取方法，其特征在于，响应于读取请求，核对所述日志文件的校验字节并仅读取预设序号后的新增记录。该方案大幅提升系统性能，显著优化用户体验。 | 本发明提供一种增量日志读取方法，其特征在于，响应于读取请求，核对所述日志文件的校验字节并仅读取预设序号后的新增记录，从而避免全量重读日志文件带来的重复解析开销。 |
+| **Engineering Blog (EN)** | In today's fast-paced landscape, it's not just a runner—it boasts seamless quality. Moving to our multi-agent runner raised pass rate from 12.8% to 39.0%, using 4x–5x more tokens. That is the real win. <!-- polish-ignore --> | Moving to our multi-agent runner raised pass rate from 12.8% to 39.0%, at 4x–5x the token quota of a single session. |
+| **Weekly Report (ZH)** | 本周在团队通力配合下，持续深耕重试机制并圆满完成优化，重复请求从每天 24 次降到 7 次，周五前无新报错则合入主分支。 | 消息重试策略重构（待合入）：重复请求从 24 次/天降至 7 次/天；若周五前无新增报错则合入主分支。 |
 
 <details>
 <summary>CLI flags reference &amp; evaluation assets (`evals/evals.json`, `evals/trigger-eval.json`)</summary>
