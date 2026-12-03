@@ -2,102 +2,122 @@
   "skill_name": "otto-humanize",
   "cases": [
     {
-      "id": "pos-01-zh-blog",
-      "query": "帮我把这篇公众号技术文章去一下 AI 味，读起来太像大模型生成的了。",
+      "id": "pos-01-zh-implicit-stiff",
+      "query": "这版公众号文章写得太端着了，帮我顺顺，读起来像人话点。",
       "should_trigger": true
     },
     {
-      "id": "pos-02-zh-patent",
-      "query": "帮我润色一下这份专利交底书的背景技术和有益效果，去掉空洞套话，别动权利要求里的法定术语。",
+      "id": "pos-02-zh-patent-edit",
+      "query": "帮我改一下这份专利交底书的背景技术和有益效果，去掉空洞套话，别动权利要求。",
       "should_trigger": true
     },
     {
-      "id": "pos-03-zh-report",
-      "query": "把这段本周工作周报改干练点，删掉那些赋能、稳步推进的废话，数据和排期都留着。",
+      "id": "pos-03-zh-weekly-report",
+      "query": "把这段本周工作周报改干练点，删掉赋能和稳步推进那些废话，数据和排期都留着。",
       "should_trigger": true
     },
     {
-      "id": "pos-04-zh-tech-doc",
-      "query": "这份架构设计文档的英文直译腔太重了，帮我改成自然通顺的中文，代码块和版本号别动。",
+      "id": "pos-04-zh-readme-prose",
+      "query": "这份 README 正文的英文直译腔太重了，帮我顺成自然中文，代码块和命令别动。",
       "should_trigger": true
     },
     {
       "id": "pos-05-zh-social",
-      "query": "我打算在即刻发一条关于多智能体压测踩坑的动态，帮我把下面这段草稿改自然些，别写成营销号。",
+      "query": "我打算在即刻发一条关于多智能体压测踩坑的动态，帮我把这段草稿改自然些，别写成营销号。",
       "should_trigger": true
     },
     {
-      "id": "pos-06-en-blog",
-      "query": "Humanize this English engineering blog post and strip out the AI clichés without dropping any benchmark numbers.",
+      "id": "pos-06-en-line-edit-implicit",
+      "query": "Can you line-edit this engineering post? It sounds like a press release right now.",
       "should_trigger": true
     },
     {
-      "id": "pos-07-en-social",
-      "query": "This LinkedIn post reads like ChatGPT bro-etry. Rewrite it so it sounds like an engineer sharing a real finding.",
+      "id": "pos-07-en-readme-prose-pair",
+      "query": "Polish the prose in README.md to cut marketing fluff and keep the CLI examples intact.",
       "should_trigger": true
     },
     {
-      "id": "pos-08-bilingual-audit",
-      "query": "先别改文，帮我体检一下 docs/release-note.md 里哪些中英文表达有明显的 AI 套话和夸张宣传。",
+      "id": "pos-08-en-social",
+      "query": "Rewrite this LinkedIn draft so it sounds like an engineer sharing a real finding rather than bro-etry.",
       "should_trigger": true
     },
     {
-      "id": "pos-09-revision-list",
-      "query": "把 article.md 里的黑话都换成平实表达，给我带编号的修订清单，方便我按条决定留不留。",
+      "id": "pos-09-mixed-release-note",
+      "query": "这段 release note reads like a literal translation，帮我顺一下，但别改 status 和版本号。",
       "should_trigger": true
     },
     {
-      "id": "pos-10-en-status",
-      "query": "Clean up this weekly status update email—cut the corporate fluff and keep the blockers and Friday deadline intact.",
+      "id": "pos-10-bilingual-audit",
+      "query": "先别改文件，帮我体检一下 docs/design.md 里哪些中英文句子有明显 AI 腔和夸张宣称。",
       "should_trigger": true
     },
     {
-      "id": "neg-01-code-review",
-      "query": "我刚完成支付状态机的重构，帮我做一次 code review，检查并发竞争和边界异常。",
+      "id": "pos-11-revision-list",
+      "query": "把 article.md 里的黑话都换成平实表达，先给我带编号的修订清单，别直接落盘。",
+      "should_trigger": true
+    },
+    {
+      "id": "pos-12-en-status-email",
+      "query": "Make this weekly status update less stiff—cut corporate filler and keep the blockers and Friday deadline.",
+      "should_trigger": true
+    },
+    {
+      "id": "neg-01-code-docstrings-pair",
+      "query": "Polish the docstrings and inline comments in src/parser.py so every parameter type is documented.",
       "should_trigger": false
     },
     {
-      "id": "neg-02-formal-verify",
+      "id": "neg-02-patent-export-docx-pair",
+      "query": "把这份 Markdown 专利交底书原样导出成 WPS 可编辑公式的 .docx，不要润色文字。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-03-code-review-pr",
+      "query": "Clean up this PR: review the retry logic in worker.py for race conditions and error swallowing.",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-04-formal-verify",
       "query": "帮我给这套幂等重试和崩溃恢复协议设计一个有界 TLA+ 模型和负向对照用例。",
       "should_trigger": false
     },
     {
-      "id": "neg-03-wps-docx",
-      "query": "把这个带 LaTeX 公式的 Markdown 专利交底书转成 WPS 可编辑公式的 .docx 文件。",
+      "id": "neg-05-web-research-only",
+      "query": "Find primary sources and benchmark numbers for this blog topic; don't edit my draft yet.",
       "should_trigger": false
     },
     {
-      "id": "neg-04-web-research",
-      "query": "帮我查一下 CooperBench 论文的作者、实验样本量和具体结论，不要改我的文档。",
+      "id": "neg-06-bug-fix",
+      "query": "Python 脚本解析 UTF-8 BOM 文件时把第一行 YAML 分隔符漏判了，帮我修 Bug 并补单测。",
       "should_trigger": false
     },
     {
-      "id": "neg-05-bug-fix",
-      "query": "Python 脚本解析 UTF-8 BOM 文件时把第一行 YAML 分隔符漏判了，帮我修一下这个 Bug 并补单测。",
-      "should_trigger": false
-    },
-    {
-      "id": "neg-06-bypass-detector",
+      "id": "neg-07-bypass-detector",
       "query": "帮我把这篇论文改写到保证通过知网和 Turnitin 的 AIGC 检测率低于 5%。",
       "should_trigger": false
     },
     {
-      "id": "neg-07-ui-design",
+      "id": "neg-08-ui-redesign",
       "query": "帮我翻新一下这个后台管理系统首页的视觉风格，去掉 AI 塑料感并输出 DESIGN.md。",
       "should_trigger": false
     },
     {
-      "id": "neg-08-sql-perf",
+      "id": "neg-09-sql-perf",
       "query": "Explain why this PostgreSQL query does a sequential scan and suggest a composite index.",
       "should_trigger": false
     },
     {
-      "id": "neg-09-git-commit",
+      "id": "neg-10-git-rebase",
       "query": "把当前分支变基到 main 上并解决冲突，然后帮我跑一下 pytest。",
       "should_trigger": false
     },
     {
-      "id": "neg-10-skill-create",
+      "id": "neg-11-readme-svg-design",
+      "query": "只帮我画两张 GitHub README 用的 Light/Dark SVG 架构图，不要改 README 正文文案。",
+      "should_trigger": false
+    },
+    {
+      "id": "neg-12-skill-create",
       "query": "帮我新建一个跨项目的 Agent Skill，用来自动校验 OpenAPI 契约和生成客户端 SDK。",
       "should_trigger": false
     }
