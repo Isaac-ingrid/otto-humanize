@@ -1,7 +1,7 @@
 ---
 name: otto-humanize
 description: >-
-  起草、编辑或诊断面向读者的中英文正文（技术文档、专利交底书、周报、公众号/博客与社媒帖子），清除 AI 套话、直译腔与营销夸张，同时守住事实、中文自然虚词、专利法定术语与作者声线。用户要求去 AI 味、顺文字、写平实、line-edit、de-hype、make it less stiff、humanize 或 polish 正文时使用；不用于代码审查（交给 otto-code-review）、源码内注释/docstring 编写、形式化验证、格式导出、纯资料检索或承诺绕过 AI 检测；混合任务仅将正文编辑子步骤路由至本 Skill。
+  编辑、诊断或基于既有底稿起草面向读者的中英文正文（博客、周报、社媒帖子、专利交底书及已有文档的表达润色），清除 AI 套话、直译腔与营销夸张，同时守住事实、中文自然虚词、专利法定术语与作者声线。用户要求去 AI 味、顺文字、写平实、line-edit、de-hype、make it less stiff、humanize 或 polish 正文时使用；不用于从零编写技术指南/API 契约/参考文档或核对代码事实与可运行示例（交给 otto-docs）、GitHub 首页视觉改版与渲染验收（交给 polish-github-readme）、代码审查（交给 otto-code-review）、源码内注释/docstring 编写、形式化验证、格式导出、纯资料检索或承诺绕过 AI 检测；混合任务仅将不改变技术事实的表达编辑子步骤路由至本 Skill。
 license: MIT
 compatibility: 核心检查脚本仅使用 Python 3.10+ 标准库，已验证 Windows，兼容 macOS 与 Linux；脚本纯本地运行，无需网络或外部密钥（宿主 Agent 推理位置由用户所选客户端决定）。
 metadata:
